@@ -3,6 +3,7 @@ plugins {
 }
 
 import org.gradle.api.tasks.JavaExec
+import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.options.Option
 import org.openstreetmap.josm.gradle.plugin.task.github.PublishToGithubReleaseTask
@@ -73,6 +74,11 @@ repositories {
         url = uri("https://maven.aliyun.com/repository/public")
     }
     mavenCentral()
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    // JOSM plugins must remain compatible with JOSM's minimum supported runtime.
+    options.release.set(11)
 }
 
 val profileTests by tasks.registering(JavaExec::class) {
