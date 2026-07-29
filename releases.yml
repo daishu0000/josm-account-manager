@@ -1,4 +1,8 @@
 releases:
+  - label: 0.3.2
+    minJosmVersion: 18991
+    description: |
+      support running on Java 11 and later
   - label: 0.3.1
     minJosmVersion: 18991
     description: |
