@@ -105,6 +105,12 @@ Profile names, platforms, API URLs, authentication methods, and internal IDs are
 
 ---
 
+### License
+
+Account Manager is licensed under the GNU General Public License,
+version 2 or (at your option) any later version. See [LICENSE](LICENSE).
+SPDX license identifier: `GPL-2.0-or-later`.
+
 <a id="中文"></a>
 
 ## 中文
@@ -207,3 +213,10 @@ josmDevProxyPort=7890
 ### 数据存储
 
 配置名称、平台、API 地址、认证方式和内部 ID 保存在 JOSM 偏好设置的 `account-manager.profiles` 中。Token、用户名和密码使用独立的凭据键保存，并通过 JOSM `CredentialsManager` 读写；插件不会把秘密内容放进账号配置列表。
+
+---
+
+### 许可证
+
+Account Manager 采用 GNU 通用公共许可证第 2 版或任何更高版本授权。详见 [LICENSE](LICENSE)。
+SPDX 许可证标识符：`GPL-2.0-or-later`。
