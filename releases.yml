@@ -1,4 +1,8 @@
 releases:
+  - label: 0.3.3
+    minJosmVersion: 18991
+    description: |
+      compatible with new API version
   - label: 0.3.2
     minJosmVersion: 18991
     description: |

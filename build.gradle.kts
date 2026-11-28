@@ -23,7 +23,7 @@ abstract class ReleaseTask : DefaultTask() {
     }
 }
 
-version = "0.3.2"
+version = "0.3.3"
 
 val releaseJarName = "account_manager.jar"
 val releaseJarPath = layout.buildDirectory.file("dist/$releaseJarName")
