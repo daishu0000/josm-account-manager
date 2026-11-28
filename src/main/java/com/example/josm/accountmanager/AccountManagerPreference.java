@@ -7,6 +7,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Window;
 import java.awt.event.HierarchyEvent;
+import java.lang.reflect.Method;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -33,6 +34,8 @@ import org.openstreetmap.josm.tools.Logging;
 
 /** Adds account management to JOSM's existing OSM Server preference page. */
 final class AccountManagerPreference implements SubPreferenceSetting {
+    private static final Method API_URL_GETTER = findApiUrlGetter();
+
     private final ProfileRepository repository;
     private final AccountSyncCoordinator coordinator;
 
@@ -218,9 +221,27 @@ final class AccountManagerPreference implements SubPreferenceSetting {
     }
 
     private static String effectiveApiUrl(OsmApiUrlInputPanel panel) {
-        return usesDefaultServer(panel)
-                ? Config.getUrls().getDefaultOsmApiUrl()
-                : panel.getStrippedApiUrl();
+        if (usesDefaultServer(panel)) {
+            return Config.getUrls().getDefaultOsmApiUrl();
+        }
+        try {
+            return (String) API_URL_GETTER.invoke(panel);
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException("Could not read the JOSM API URL", exception);
+        }
+    }
+
+    private static Method findApiUrlGetter() {
+        // JOSM r19651 renamed getStrippedApiUrl() to getApiUrl().
+        try {
+            return OsmApiUrlInputPanel.class.getMethod("getApiUrl");
+        } catch (NoSuchMethodException renamedMethodMissing) {
+            try {
+                return OsmApiUrlInputPanel.class.getMethod("getStrippedApiUrl");
+            } catch (NoSuchMethodException exception) {
+                throw new IllegalStateException("JOSM has no API URL getter", exception);
+            }
+        }
     }
 
     private static boolean usesDefaultServer(Container parent) {
