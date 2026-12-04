@@ -1,4 +1,8 @@
 releases:
+  - label: 0.3.4
+    minJosmVersion: 18991
+    description: |
+      save the selected OAuth toke across JOSM restarts
   - label: 0.3.3
     minJosmVersion: 18991
     description: |
