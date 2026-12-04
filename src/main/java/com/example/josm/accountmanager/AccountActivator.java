@@ -39,9 +39,13 @@ final class AccountActivator {
         } else {
             IOAuthToken token = repository.tokenFor(profile);
             if (token == null) throw new IllegalStateException("This profile has no token");
+            String host = URI.create(profile.apiUrl()).getHost();
+            CredentialsManager credentialsManager = CredentialsManager.getInstance();
+            if (Config.getPref().getBoolean("oauth.access-token.save-to-preferences", true)) {
+                credentialsManager.storeOAuthAccessToken(host, token);
+            }
             Config.getPref().put("osm-server.auth-method", "oauth20");
-            CredentialsManager.getInstance().store(RequestorType.SERVER,
-                    URI.create(profile.apiUrl()).getHost(), new PasswordAuthentication("", new char[0]));
+            credentialsManager.store(RequestorType.SERVER, host, new PasswordAuthentication("", new char[0]));
             OAuthAccessTokenHolder.getInstance().setAccessToken(profile.apiUrl(), token);
             if (verifiedUser == null) {
                 identityManager.setAnonymous();
